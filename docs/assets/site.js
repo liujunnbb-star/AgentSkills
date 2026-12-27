@@ -36,12 +36,13 @@
     document.getElementById("btn-codex").className = state.agent === "codex" ? "active" : "";
     document.getElementById("btn-claude").className = state.agent === "claude" ? "active" : "";
 
+    var totalTests = DATA.skills.reduce(function(acc, s){ return acc + (s.tests || 0); }, 0);
     document.getElementById("page-title").textContent = zh
-      ? "34 个离线确定性科研与 AI Agent 开源 Skill"
-      : "34 Offline Deterministic Research & AI Agent Skills";
+      ? (DATA.skills.length + " 个离线确定性科研与 AI Agent 开源 Skill")
+      : (DATA.skills.length + " Offline Deterministic Research & AI Agent Skills");
     document.getElementById("page-lead").textContent = zh
-      ? "全部基于 Python 标准库离线运行、零第三方运行时依赖、配备合成示例与 690 项自动化测试。点击卡片勾选 Skill，实时生成一键安装命令。"
-      : "Zero runtime dependencies, offline Python standard-library kernels, synthetic demos, and 690 automated tests. Select skills below to generate a one-line install command.";
+      ? ("全部基于 Python 标准库离线运行、零第三方运行时依赖、配备合成示例与 " + totalTests + " 项自动化测试。点击卡片勾选 Skill，实时生成一键安装命令。")
+      : ("Zero runtime dependencies, offline Python standard-library kernels, synthetic demos, and " + totalTests + " automated tests. Select skills below to generate a one-line install command.");
     document.getElementById("search-input").placeholder = zh
       ? "按名称、能力或关键词搜索（如 latex / blind / mcp / budget）..."
       : "Search by name, capability, or tag (e.g. latex, blind, mcp, budget)...";

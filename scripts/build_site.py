@@ -89,12 +89,13 @@ JS_TEXT = """(function(){
     document.getElementById("btn-codex").className = state.agent === "codex" ? "active" : "";
     document.getElementById("btn-claude").className = state.agent === "claude" ? "active" : "";
 
+    var totalTests = DATA.skills.reduce(function(acc, s){ return acc + (s.tests || 0); }, 0);
     document.getElementById("page-title").textContent = zh
-      ? "34 个离线确定性科研与 AI Agent 开源 Skill"
-      : "34 Offline Deterministic Research & AI Agent Skills";
+      ? (DATA.skills.length + " 个离线确定性科研与 AI Agent 开源 Skill")
+      : (DATA.skills.length + " Offline Deterministic Research & AI Agent Skills");
     document.getElementById("page-lead").textContent = zh
-      ? "全部基于 Python 标准库离线运行、零第三方运行时依赖、配备合成示例与 690 项自动化测试。点击卡片勾选 Skill，实时生成一键安装命令。"
-      : "Zero runtime dependencies, offline Python standard-library kernels, synthetic demos, and 690 automated tests. Select skills below to generate a one-line install command.";
+      ? ("全部基于 Python 标准库离线运行、零第三方运行时依赖、配备合成示例与 " + totalTests + " 项自动化测试。点击卡片勾选 Skill，实时生成一键安装命令。")
+      : ("Zero runtime dependencies, offline Python standard-library kernels, synthetic demos, and " + totalTests + " automated tests. Select skills below to generate a one-line install command.");
     document.getElementById("search-input").placeholder = zh
       ? "按名称、能力或关键词搜索（如 latex / blind / mcp / budget）..."
       : "Search by name, capability, or tag (e.g. latex, blind, mcp, budget)...";
@@ -195,14 +196,18 @@ def build_html(catalog):
         '<button id="btn-zh" type="button">中文</button>'
         "</div></header>"
         '<section class="flagships">'
-        '<div class="flagship"><h2>ConsentDiff v0.5.0</h2>'
-        "<p>Catch AI agent tool calls that drift from the latest user approval. Includes OpenAI/Anthropic/MCP adapters, LangGraph demo, ConsentBench, GitHub Action &amp; $consent-diff.</p>"
+        '<div class="flagship"><h2>ConsentDiff v0.5.1</h2>'
+        "<p>Catch AI agent tool calls that drift from the latest user approval. Includes OpenAI/Anthropic/MCP adapters, LangGraph demo, ConsentBench, Markdown/HTML reports, GitHub Action &amp; $consent-diff.</p>"
         '<a href="https://github.com/liujunnbb-star/ConsentDiff">GitHub Repo</a>'
         '<a href="https://liujunnbb-star.github.io/ConsentDiff/">Live Workbench</a></div>'
-        '<div class="flagship"><h2>PatchFence v0.2.0</h2>'
-        "<p>Catch AI coding-agent diffs that cross file scopes, tamper with CI, delete test assertions or inject skip markers. Includes presets, GitHub Action &amp; $patch-fence.</p>"
+        '<div class="flagship"><h2>PatchFence v0.3.0</h2>'
+        "<p>Catch AI coding-agent diffs that cross file scopes, tamper with CI, delete test assertions or inject skip markers. Includes SARIF 2.1.0, pre-commit hook, presets, GitHub Action &amp; $patch-fence.</p>"
         '<a href="https://github.com/liujunnbb-star/PatchFence">GitHub Repo</a>'
         '<a href="https://liujunnbb-star.github.io/PatchFence/">Live Workbench</a></div>'
+        '<div class="flagship"><h2>SkillLint v0.2.0</h2>'
+        "<p>Audit any agent-skill repo or sweep an entire skill portfolio offline for frontmatter, Python 3.9–3.13 stdlib hygiene, tests, demos, CI, and secrets. Includes reusable GitHub Action &amp; CLI.</p>"
+        '<a href="https://github.com/liujunnbb-star/SkillLint">GitHub Repo</a>'
+        '<a href="https://github.com/liujunnbb-star/SkillLint/blob/main/action.yml">GitHub Action</a></div>'
         "</section>"
         '<section class="builder"><div class="builder-head">'
         '<span id="builder-label">ONE-LINE INSTALL</span>'

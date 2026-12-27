@@ -48,7 +48,7 @@ class AgentSkillsHubTests(unittest.TestCase):
             self.assertGreaterEqual(item["tests"], 10)
             self.assertGreaterEqual(len(item["topics"]), 5)
             total_tests += item["tests"]
-        self.assertEqual(total_tests, 690)
+        self.assertEqual(total_tests, 699)
 
     def test_list_and_dry_run(self):
         code, out, err = run(["--list"])
@@ -124,6 +124,9 @@ class AgentSkillsHubTests(unittest.TestCase):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "docs" / "assets" / "site.js").read_text(encoding="utf-8")
         self.assertNotIn("http://", html)
+        self.assertIn("ConsentDiff v0.5.1", html)
+        self.assertIn("PatchFence v0.3.0", html)
+        self.assertIn("SkillLint v0.2.0", html)
         self.assertNotIn("innerHTML", js)
         self.assertNotIn("eval(", js)
 

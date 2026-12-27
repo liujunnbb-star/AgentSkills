@@ -5,19 +5,20 @@
 
 English · [中文](README.zh-CN.md) · [Interactive Catalog](https://liujunnbb-star.github.io/AgentSkills/)
 
-**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 690 automated tests across 34 public repositories.**
+**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 699 automated tests across 34 public repositories.**
 
-Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, releases, and token spend instead of guessing.
+Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown/SARIF reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, releases, and token spend instead of guessing.
 
-> Flagship standalone open-source projects (both also installable as skills):
-> - **[ConsentDiff v0.5.0](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`, OpenAI/Anthropic/MCP adapters + GitHub Action).
-> - **[PatchFence v0.2.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`, presets + GitHub Action).
+> Flagship standalone open-source projects & reusable GitHub Actions:
+> - **[ConsentDiff v0.5.1](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`, OpenAI/Anthropic/MCP adapters, `--markdown` & GitHub Action).
+> - **[PatchFence v0.3.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`, SARIF 2.1.0, `pre-commit` hook & GitHub Action).
+> - **[SkillLint v0.2.0](https://github.com/liujunnbb-star/SkillLint)** — single-repo & multi-repo (`sweep`) release-readiness auditor and reusable GitHub Action for agent skill repositories.
 
 ---
 
 ## Quick Install
 
-Install individual skills, an entire category, or all 30 skills into Codex (`~/.codex/skills` / `$CODEX_HOME/skills`) or Claude Code (`~/.claude/skills` / `.claude/skills`):
+Install individual skills, an entire category, or all 34 skills into Codex (`~/.codex/skills` / `$CODEX_HOME/skills`) or Claude Code (`~/.claude/skills` / `.claude/skills`):
 
 **Linux / macOS:**
 
@@ -25,10 +26,10 @@ Install individual skills, an entire category, or all 30 skills into Codex (`~/.
 git clone https://github.com/liujunnbb-star/AgentSkills.git
 cd AgentSkills
 
-# List all 30 skills grouped by category
+# List all 34 skills grouped by category
 bash scripts/install.sh --list
 
-# Install the AI Agent Safety & Evaluation pack into Codex
+# Install the AI Agent Safety & Evaluation pack (6 skills) into Codex
 bash scripts/install.sh --category agent-engineering
 
 # Install specific skills into Claude Code
@@ -65,14 +66,14 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 ---
 
-## Full Portfolio (34 Skills · 690 Tests)
+## Full Portfolio (34 Skills · 699 Tests)
 
 ### 1. AI Agent Safety & Evaluation (`--category agent-engineering`)
 
 | Skill | Repo | What it audits / builds | Tests |
 |---|---|---|---:|
-| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | Offline trace diff CLI, OpenAI/Anthropic/MCP adapters, LangGraph, GitHub Action & bilingual benchmark | 232 |
-| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | Offline unified-diff scope & guardrail CLI, presets, GitHub Action, catching CI tampering & test weakening | 33 |
+| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | Offline trace diff CLI (`--markdown`/`--html`), OpenAI/Anthropic/MCP adapters, LangGraph, GitHub Action & benchmark | 233 |
+| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | Offline unified-diff scope & guardrail CLI (SARIF 2.1.0, `--staged`, `pre-commit`, presets, GitHub Action) | 37 |
 | `$prompt-diff` | [PromptDiff](https://github.com/liujunnbb-star/PromptDiff) | Compare baseline vs candidate LLM eval runs by ID: case regressions, format breakage, latency/cost spikes | 12 |
 | `$mcp-audit` | [MCPAudit](https://github.com/liujunnbb-star/MCPAudit) | Static audit of MCP `mcpServers` & tool JSON schemas: high-risk boundaries, duplicates, open props, secrets | 12 |
 | `$trace-slice` | [TraceSlice](https://github.com/liujunnbb-star/TraceSlice) | Trim agent traces around the first failing step, truncate huge payloads, redact emails/IPs/tokens/paths | 12 |
@@ -126,7 +127,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 | `$version-sweep` | [VersionSweep](https://github.com/liujunnbb-star/VersionSweep) | Find stale versions and SHA-256 exact duplicates, recommend keep, archive safely with dry-run & manifest | 12 |
 | `$win-adapt` | [WinAdapt](https://github.com/liujunnbb-star/WinAdapt) | Translate Unix shell commands to Windows PowerShell and audit scripts for non-Windows/risky patterns | 13 |
 | `$progress-pulse` | [ProgressPulse](https://github.com/liujunnbb-star/ProgressPulse) | Local task progress, elapsed time, stalled alerts, and quota ledger with Markdown/JSON reports | 16 |
-| `$skill-lint` | [SkillLint](https://github.com/liujunnbb-star/SkillLint) | Static release-readiness linter for agent skill repos (frontmatter, stdlib, tests, demo, CI, secrets) | 14 |
+| `$skill-lint` | [SkillLint](https://github.com/liujunnbb-star/SkillLint) | Static release-readiness linter, portfolio `sweep`, and reusable GitHub Action for agent skill repos | 18 |
 | `$release-check` | [ReleaseCheck](https://github.com/liujunnbb-star/ReleaseCheck) | Pre-release repo audit: version sync across metadata & CHANGELOG, LICENSE/CI/.gitignore, stray `.env`, large binaries | 12 |
 | `$doc-sync` | [DocSync](https://github.com/liujunnbb-star/DocSync) | Bilingual Markdown audit: broken local links, version string drift, mutual language links, headings & code blocks | 12 |
 | `$config-diff` | [ConfigDiff](https://github.com/liujunnbb-star/ConfigDiff) | Strict JSON/YAML/`.env`/`.ini` diff: `int`-vs-`str` / `bool`-vs-`int` type drift, locked keys, auto-redacted secrets | 12 |
