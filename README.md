@@ -3,15 +3,15 @@
 [![Verify Hub](https://github.com/liujunnbb-star/AgentSkills/actions/workflows/verify.yml/badge.svg)](https://github.com/liujunnbb-star/AgentSkills/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-English · [中文](README.zh-CN.md)
+English · [中文](README.zh-CN.md) · [Interactive Catalog](https://liujunnbb-star.github.io/AgentSkills/)
 
-**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 679 automated tests across 34 public repositories.**
+**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 690 automated tests across 34 public repositories.**
 
 Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, releases, and token spend instead of guessing.
 
 > Flagship standalone open-source projects (both also installable as skills):
-> - **[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`).
-> - **[PatchFence v0.1.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`).
+> - **[ConsentDiff v0.5.0](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`, OpenAI/Anthropic/MCP adapters + GitHub Action).
+> - **[PatchFence v0.2.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`, presets + GitHub Action).
 
 ---
 
@@ -65,14 +65,14 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 ---
 
-## Full Portfolio (34 Skills · 679 Tests)
+## Full Portfolio (34 Skills · 690 Tests)
 
 ### 1. AI Agent Safety & Evaluation (`--category agent-engineering`)
 
 | Skill | Repo | What it audits / builds | Tests |
 |---|---|---|---:|
-| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | Offline trace diff CLI, LangGraph integration & bilingual benchmark catching tool calls drifting from user approvals | 227 |
-| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | Offline unified-diff scope & guardrail CLI catching out-of-scope edits, CI tampering, test weakening, secrets, and budget overruns | 27 |
+| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | Offline trace diff CLI, OpenAI/Anthropic/MCP adapters, LangGraph, GitHub Action & bilingual benchmark | 232 |
+| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | Offline unified-diff scope & guardrail CLI, presets, GitHub Action, catching CI tampering & test weakening | 33 |
 | `$prompt-diff` | [PromptDiff](https://github.com/liujunnbb-star/PromptDiff) | Compare baseline vs candidate LLM eval runs by ID: case regressions, format breakage, latency/cost spikes | 12 |
 | `$mcp-audit` | [MCPAudit](https://github.com/liujunnbb-star/MCPAudit) | Static audit of MCP `mcpServers` & tool JSON schemas: high-risk boundaries, duplicates, open props, secrets | 12 |
 | `$trace-slice` | [TraceSlice](https://github.com/liujunnbb-star/TraceSlice) | Trim agent traces around the first failing step, truncate huge payloads, redact emails/IPs/tokens/paths | 12 |

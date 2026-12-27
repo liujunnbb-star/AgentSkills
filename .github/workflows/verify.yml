@@ -14,5 +14,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_site.py --check
       - run: bash scripts/install.sh --list
       - run: bash scripts/install.sh --category manuscript --dry-run

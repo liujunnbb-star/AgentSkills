@@ -3,15 +3,15 @@
 [![Verify Hub](https://github.com/liujunnbb-star/AgentSkills/actions/workflows/verify.yml/badge.svg)](https://github.com/liujunnbb-star/AgentSkills/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[English](README.md) · 中文
+[English](README.md) · 中文 · [在线交互目录站](https://liujunnbb-star.github.io/AgentSkills/)
 
-**34 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 679 项自动化测试。**
+**34 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 690 项自动化测试。**
 
 这组项目不是空泛的提示词模板，而是把高频、易出错的科研与 Agent 工程检查做成确定性脚本内核（统一退出码 + JSON / 离线 HTML / CSV / Markdown 报告），再通过规范化的 `SKILL.md` 工作流交给 Codex、Claude Code 等智能体调用——让工具负责严谨计算与扫描，让模型负责解读与协助修改。
 
-> 同作者双旗舰独立开源项目（均已内置 Skill 支持一键安装）：
-> - **[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)**（[在线离线工作台](https://liujunnbb-star.github.io/ConsentDiff/)）—— 审计 Agent 工具调用是否偏离用户最新一次确认（`$consent-diff`）。
-> - **[PatchFence v0.1.0](https://github.com/liujunnbb-star/PatchFence)**（[在线离线工作台](https://liujunnbb-star.github.io/PatchFence/)）—— 审计 AI 编程 Agent 代码补丁是否越界改文件、篡改 CI、删测试断言/加 skip 或混入密钥（`$patch-fence`）。
+> 同作者双旗舰独立开源项目（均已内置 Skill 支持一键安装与 GitHub Action 门禁）：
+> - **[ConsentDiff v0.5.0](https://github.com/liujunnbb-star/ConsentDiff)**（[在线离线工作台](https://liujunnbb-star.github.io/ConsentDiff/)）—— 审计 Agent 工具调用是否偏离用户最新确认（含 OpenAI/Anthropic/MCP 适配器与 `$consent-diff`）。
+> - **[PatchFence v0.2.0](https://github.com/liujunnbb-star/PatchFence)**（[在线离线工作台](https://liujunnbb-star.github.io/PatchFence/)）—— 审计 AI 编程 Agent 代码补丁是否越界改文件、篡改 CI、删测试断言/加 skip 或混入密钥（含预设模板、GitHub Action 与 `$patch-fence`）。
 
 ---
 
@@ -65,14 +65,14 @@ cd AgentSkills
 
 ---
 
-## 全量清单（34 个 Skill · 679 项测试）
+## 全量清单（34 个 Skill · 690 项测试）
 
 ### 1. AI Agent 安全、评测与运维（`--category agent-engineering`）
 
 | Skill | 仓库 | 解决的核心问题 | 测试数 |
 |---|---|---|---:|
-| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | 离线 Agent 动作轨迹对比、LangGraph 集成与双语基准，捕获偏离用户最新授权的工具调用回归 | 227 |
-| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | 离线 Unified Diff 范围与护栏审计器，拦截越界改文件、改 CI、删测试断言/加 skip 假绿、新增密钥与超预算 | 27 |
+| `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | 离线 Agent 动作轨迹对比、OpenAI/Anthropic/MCP 适配器、LangGraph、GitHub Action 与双语基准 | 232 |
+| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | 离线 Unified Diff 范围护栏、预设模板与 GitHub Action，拦截越界改文件、改 CI、删测试断言与新增密钥 | 33 |
 | `$prompt-diff` | [PromptDiff](https://github.com/liujunnbb-star/PromptDiff) | 按样本 ID 配对比较基线与候选 Prompt 评测集，定位暗中退步、结构化格式破坏与延迟/成本飙升 | 12 |
 | `$mcp-audit` | [MCPAudit](https://github.com/liujunnbb-star/MCPAudit) | 静态审计 MCP `mcpServers` 配置与工具 Schema：无确认边界高危工具、重名冲突、开放字段与明文密钥 | 12 |
 | `$trace-slice` | [TraceSlice](https://github.com/liujunnbb-star/TraceSlice) | 按首个失败步骤裁剪 Agent 轨迹最小复现窗口，截断超长载荷并脱敏邮箱、IP、凭证与本机路径 | 12 |

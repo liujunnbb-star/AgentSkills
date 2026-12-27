@@ -48,7 +48,7 @@ class AgentSkillsHubTests(unittest.TestCase):
             self.assertGreaterEqual(item["tests"], 10)
             self.assertGreaterEqual(len(item["topics"]), 5)
             total_tests += item["tests"]
-        self.assertEqual(total_tests, 679)
+        self.assertEqual(total_tests, 690)
 
     def test_list_and_dry_run(self):
         code, out, err = run(["--list"])
@@ -114,6 +114,18 @@ class AgentSkillsHubTests(unittest.TestCase):
         for item in cat["skills"]:
             self.assertIn(item["repo"], en)
             self.assertIn(item["repo"], zh)
+
+    def test_static_site_is_deterministic_and_safe(self):
+        site_script = ROOT / "scripts" / "build_site.py"
+        site_spec = importlib.util.spec_from_file_location("hub_build_site", site_script)
+        bs = importlib.util.module_from_spec(site_spec)
+        site_spec.loader.exec_module(bs)
+        self.assertEqual(bs.main(["--check"]), 0)
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        js = (ROOT / "docs" / "assets" / "site.js").read_text(encoding="utf-8")
+        self.assertNotIn("http://", html)
+        self.assertNotIn("innerHTML", js)
+        self.assertNotIn("eval(", js)
 
 
 if __name__ == "__main__":
