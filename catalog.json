@@ -34,6 +34,11 @@
       "id": "workflow-ops",
       "name_en": "Workflow Ops & Skill QA",
       "name_zh": "效率工具与 Skill 质检"
+    },
+    {
+      "id": "agent-engineering",
+      "name_en": "AI Agent Safety & Evaluation",
+      "name_zh": "AI Agent 安全、评测与运维"
     }
   ],
   "skills": [
@@ -336,6 +341,66 @@
       "prompt_zh": "用 $skill-lint 体检这个 Skill 仓库是否达到发布标准。",
       "url": "https://github.com/liujunnbb-star/SkillLint",
       "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "linter", "quality-assurance", "developer-tools"]
+    },
+    {
+      "repo": "ConsentDiff",
+      "skill_name": "consent-diff",
+      "category": "agent-engineering",
+      "tests": 227,
+      "summary_en": "Offline trace diff CLI, LangGraph integration, and bilingual benchmark to catch agent tool calls drifting from the latest user approval.",
+      "summary_zh": "离线 Agent 动作轨迹对比、LangGraph 集成与双语基准，捕获偏离用户最新授权的工具调用回归。",
+      "prompt_en": "Use $consent-diff to compare these before/after agent trace JSONL files for approval-drift regressions.",
+      "prompt_zh": "用 $consent-diff 对比前后两份 Agent 轨迹 JSONL 是否出现偏离用户最新授权的回归。",
+      "url": "https://github.com/liujunnbb-star/ConsentDiff",
+      "topics": ["agent-evaluation", "agent-safety", "ai-agents", "github-actions", "human-in-the-loop", "langgraph", "llm-evaluation", "python", "regression-testing", "tool-calling"]
+    },
+    {
+      "repo": "PromptDiff",
+      "skill_name": "prompt-diff",
+      "category": "agent-engineering",
+      "tests": 12,
+      "summary_en": "Compare baseline vs candidate LLM prompt eval runs by item ID to catch hidden case regressions, broken formats, and latency/cost spikes.",
+      "summary_zh": "按样本 ID 配对比较基线与候选 Prompt 评测集，定位暗中退步、结构化格式破坏与延迟/成本飙升。",
+      "prompt_en": "Use $prompt-diff to compare baseline.jsonl and candidate.jsonl for case regressions, format breaks, and latency/cost spikes.",
+      "prompt_zh": "用 $prompt-diff 对比基线与候选评测集，列出退步用例、格式破坏及延迟/费用变化。",
+      "url": "https://github.com/liujunnbb-star/PromptDiff",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "llm-evaluation", "prompt-engineering", "regression-testing"]
+    },
+    {
+      "repo": "MCPAudit",
+      "skill_name": "mcp-audit",
+      "category": "agent-engineering",
+      "tests": 12,
+      "summary_en": "Static audit for MCP server configs and agent tool schemas: unbounded high-risk tools, duplicate names, open additionalProperties, and hardcoded secrets.",
+      "summary_zh": "静态审计 MCP 服务配置与 Agent 工具 Schema：无确认边界的高危工具、重名冲突、开放字段与明文密钥。",
+      "prompt_en": "Use $mcp-audit to inspect this MCP server config and tool schema JSON for safety and schema gaps.",
+      "prompt_zh": "用 $mcp-audit 静态体检这份 MCP 服务配置与工具 Schema 的权限边界与安全风险。",
+      "url": "https://github.com/liujunnbb-star/MCPAudit",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "mcp", "agent-safety", "static-analysis"]
+    },
+    {
+      "repo": "TraceSlice",
+      "skill_name": "trace-slice",
+      "category": "agent-engineering",
+      "tests": 12,
+      "summary_en": "Slice long JSONL/JSON agent traces around the first failure, truncate huge payloads, and redact emails, IPs, tokens, and local paths with zero-residual checks.",
+      "summary_zh": "按首个失败步骤裁剪 Agent 轨迹最小复现窗口，截断超长载荷并脱敏邮箱、IP、凭证与本机路径。",
+      "prompt_en": "Use $trace-slice to trim this failing agent trace and redact emails, tokens, IPs, and local paths before sharing.",
+      "prompt_zh": "用 $trace-slice 按首个报错裁剪这份 Agent 轨迹并完成隐私脱敏。",
+      "url": "https://github.com/liujunnbb-star/TraceSlice",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "privacy", "redaction", "debugging"]
+    },
+    {
+      "repo": "CostGuard",
+      "skill_name": "cost-guard",
+      "category": "agent-engineering",
+      "tests": 12,
+      "summary_en": "Offline token & budget auditor for LLM/agent logs: budget caps, unknown model prices, runaway single-call loops, outliers, cache hit rate, and error spend.",
+      "summary_zh": "离线核算 LLM/Agent Token 费用：预算超支、未定价模型、单次死循环失控、离群消耗、缓存命中率与失败浪费。",
+      "prompt_en": "Use $cost-guard to audit usage.jsonl against prices.json for budget overruns, runaway loops, and failed-call waste.",
+      "prompt_zh": "用 $cost-guard 对照 prices.json 审计日志费用、失控调用和失败重试浪费。",
+      "url": "https://github.com/liujunnbb-star/CostGuard",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "llm-ops", "cost-optimization", "observability"]
     }
   ]
 }

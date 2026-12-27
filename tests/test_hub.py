@@ -32,8 +32,9 @@ class AgentSkillsHubTests(unittest.TestCase):
     def test_catalog_integrity_and_counts(self):
         cat = inst.load_catalog(ROOT / "catalog.json")
         skills = cat["skills"]
-        self.assertEqual(len(skills), 25)
+        self.assertEqual(len(skills), 30)
         cat_ids = {c["id"] for c in cat["categories"]}
+        self.assertEqual(len(cat_ids), 6)
         repos = set()
         names = set()
         total_tests = 0
@@ -47,20 +48,19 @@ class AgentSkillsHubTests(unittest.TestCase):
             self.assertGreaterEqual(item["tests"], 10)
             self.assertGreaterEqual(len(item["topics"]), 5)
             total_tests += item["tests"]
-        self.assertEqual(total_tests, 341)
+        self.assertEqual(total_tests, 616)
 
     def test_list_and_dry_run(self):
         code, out, err = run(["--list"])
         self.assertEqual(code, 0, err)
-        self.assertIn("blind-check", out)
-        self.assertIn("table-forge", out)
-        self.assertIn("grant-check", out)
-        self.assertIn("env-audit", out)
+        for expected in ("blind-check", "table-forge", "grant-check", "env-audit",
+                         "consent-diff", "prompt-diff", "mcp-audit", "trace-slice", "cost-guard"):
+            self.assertIn(expected, out)
 
-        code, out, err = run(["--category", "manuscript", "--dry-run", "--target", "/tmp/demo-target"])
+        code, out, err = run(["--category", "agent-engineering", "--dry-run", "--target", "/tmp/demo-target"])
         self.assertEqual(code, 0, err)
-        self.assertIn("blind-check", out)
-        self.assertIn("table-forge", out)
+        self.assertIn("consent-diff", out)
+        self.assertIn("mcp-audit", out)
 
     def test_local_root_install_skip_and_force(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -105,7 +105,7 @@ class AgentSkillsHubTests(unittest.TestCase):
         self.assertEqual(run(["no-such-skill"])[0], 2)
         self.assertEqual(run([])[0], 2)
 
-    def test_readme_mentions_all_25_repos(self):
+    def test_readme_mentions_all_30_repos(self):
         cat = inst.load_catalog(ROOT / "catalog.json")
         en = (ROOT / "README.md").read_text(encoding="utf-8")
         zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
