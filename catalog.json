@@ -401,6 +401,54 @@
       "prompt_zh": "用 $cost-guard 对照 prices.json 审计日志费用、失控调用和失败重试浪费。",
       "url": "https://github.com/liujunnbb-star/CostGuard",
       "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "llm-ops", "cost-optimization", "observability"]
+    },
+    {
+      "repo": "PatchFence",
+      "skill_name": "patch-fence",
+      "category": "agent-engineering",
+      "tests": 27,
+      "summary_en": "Offline unified-diff scope & guardrail CLI for AI coding agents: out-of-scope edits, CI tampering, deleted test assertions/skips, secrets, and diff budgets.",
+      "summary_zh": "AI 编程 Agent 补丁越界与护栏审计器：拦截越界改文件、篡改 CI、删测试断言/加 skip 假绿、新增密钥与行数超预算。",
+      "prompt_en": "Use $patch-fence to audit this git diff against our scope policy for out-of-scope paths, test weakening, and added secrets.",
+      "prompt_zh": "用 $patch-fence 按范围策略审计这份 git diff 是否存在越界改动、削弱测试或新增密钥。",
+      "url": "https://github.com/liujunnbb-star/PatchFence",
+      "topics": ["agent-safety", "ai-agents", "coding-agents", "diff-audit", "github-actions", "guardrails", "python", "static-analysis"]
+    },
+    {
+      "repo": "ReleaseCheck",
+      "skill_name": "release-check",
+      "category": "workflow-ops",
+      "tests": 12,
+      "summary_en": "Pre-release repo hygiene auditor: version sync across pyproject/package.json/__init__/CHANGELOG, LICENSE/CI/.gitignore, stray .env files, and oversized binaries.",
+      "summary_zh": "开源发版前一站式体检：核对多处版本号与 CHANGELOG 一致性、LICENSE/CI/忽略清单、误留 .env 与超大二进制文件。",
+      "prompt_en": "Use $release-check to audit this repo for version consistency, changelog coverage, hygiene files, and oversized binaries before tagging.",
+      "prompt_zh": "用 $release-check 在打标签发版前体检版本号一致性、CHANGELOG 与仓库卫生。",
+      "url": "https://github.com/liujunnbb-star/ReleaseCheck",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "release-management", "devops", "developer-tools"]
+    },
+    {
+      "repo": "DocSync",
+      "skill_name": "doc-sync",
+      "category": "workflow-ops",
+      "tests": 12,
+      "summary_en": "Bilingual Markdown consistency auditor: broken local links, version string drift, missing mutual language links, heading structure, and code-block parity.",
+      "summary_zh": "中英文双语 Markdown 一致性审计：本地死链、版本号漂移、互跳语言链接、标题层级与代码块数量对齐检查。",
+      "prompt_en": "Use $doc-sync to audit README.md and README.zh-CN.md for broken links, version drift, and section/code-block parity.",
+      "prompt_zh": "用 $doc-sync 核对 README.md 与 README.zh-CN.md 的死链、版本号与章节代码块一致性。",
+      "url": "https://github.com/liujunnbb-star/DocSync",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "documentation", "markdown", "i18n"]
+    },
+    {
+      "repo": "ConfigDiff",
+      "skill_name": "config-diff",
+      "category": "workflow-ops",
+      "tests": 12,
+      "summary_en": "Strict config drift auditor for JSON/YAML/.env/.ini: catches int-vs-str and bool-vs-int type drift, protects locked keys, and masks sensitive values.",
+      "summary_zh": "实验与部署配置严格对比器（JSON/YAML/.env/.ini）：捕获类型漂移、保护锁定超参键并自动脱敏敏感键名。",
+      "prompt_en": "Use $config-diff to compare baseline and candidate configs with strict type checking and locked-key protection.",
+      "prompt_zh": "用 $config-diff 严格对比基线与候选配置的类型漂移和锁定键变化。",
+      "url": "https://github.com/liujunnbb-star/ConfigDiff",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "configuration", "reproducibility", "devops"]
     }
   ]
 }

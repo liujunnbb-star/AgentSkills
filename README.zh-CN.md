@@ -5,11 +5,13 @@
 
 [English](README.md) · 中文
 
-**30 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 616 项自动化测试。**
+**34 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 679 项自动化测试。**
 
 这组项目不是空泛的提示词模板，而是把高频、易出错的科研与 Agent 工程检查做成确定性脚本内核（统一退出码 + JSON / 离线 HTML / CSV / Markdown 报告），再通过规范化的 `SKILL.md` 工作流交给 Codex、Claude Code 等智能体调用——让工具负责严谨计算与扫描，让模型负责解读与协助修改。
 
-> 同作者旗舰独立开源项目（亦已内置为 `$consent-diff` 可一键安装）：**[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)**（[在线离线工作台](https://liujunnbb-star.github.io/ConsentDiff/)）—— 审计 Agent 工具调用是否偏离用户最新一次确认，支持 `pip install` 打包、LangGraph 集成与 120 题双语合成基准。
+> 同作者双旗舰独立开源项目（均已内置 Skill 支持一键安装）：
+> - **[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)**（[在线离线工作台](https://liujunnbb-star.github.io/ConsentDiff/)）—— 审计 Agent 工具调用是否偏离用户最新一次确认（`$consent-diff`）。
+> - **[PatchFence v0.1.0](https://github.com/liujunnbb-star/PatchFence)**（[在线离线工作台](https://liujunnbb-star.github.io/PatchFence/)）—— 审计 AI 编程 Agent 代码补丁是否越界改文件、篡改 CI、删测试断言/加 skip 或混入密钥（`$patch-fence`）。
 
 ---
 
@@ -50,8 +52,10 @@ cd AgentSkills
 
 ## 推荐组合工作流
 
-- **AI Agent 上线与评测五连检**：
-  `MCPAudit` → `ConsentDiff` → `PromptDiff` → `CostGuard` → `TraceSlice`
+- **AI Agent 上线与评测六连检**：
+  `MCPAudit` → `PatchFence` → `ConsentDiff` → `PromptDiff` → `CostGuard` → `TraceSlice`
+- **开源项目发版卫生四连检**：
+  `ConfigDiff` → `DocSync` → `ReleaseCheck` → `ReproCheck`
 - **顶会/顶刊双盲投稿前五连检**：
   `PaperMetric` → `TableForge` → `CiteGuard` → `FigureLedger` → `BlindCheck`
 - **科研代码开源与复现交接前五连检**：
@@ -61,13 +65,14 @@ cd AgentSkills
 
 ---
 
-## 全量清单（30 个 Skill · 616 项测试）
+## 全量清单（34 个 Skill · 679 项测试）
 
 ### 1. AI Agent 安全、评测与运维（`--category agent-engineering`）
 
 | Skill | 仓库 | 解决的核心问题 | 测试数 |
 |---|---|---|---:|
 | `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | 离线 Agent 动作轨迹对比、LangGraph 集成与双语基准，捕获偏离用户最新授权的工具调用回归 | 227 |
+| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | 离线 Unified Diff 范围与护栏审计器，拦截越界改文件、改 CI、删测试断言/加 skip 假绿、新增密钥与超预算 | 27 |
 | `$prompt-diff` | [PromptDiff](https://github.com/liujunnbb-star/PromptDiff) | 按样本 ID 配对比较基线与候选 Prompt 评测集，定位暗中退步、结构化格式破坏与延迟/成本飙升 | 12 |
 | `$mcp-audit` | [MCPAudit](https://github.com/liujunnbb-star/MCPAudit) | 静态审计 MCP `mcpServers` 配置与工具 Schema：无确认边界高危工具、重名冲突、开放字段与明文密钥 | 12 |
 | `$trace-slice` | [TraceSlice](https://github.com/liujunnbb-star/TraceSlice) | 按首个失败步骤裁剪 Agent 轨迹最小复现窗口，截断超长载荷并脱敏邮箱、IP、凭证与本机路径 | 12 |
@@ -122,6 +127,9 @@ cd AgentSkills
 | `$win-adapt` | [WinAdapt](https://github.com/liujunnbb-star/WinAdapt) | 将 Unix Shell 命令/脚本转为 Windows PowerShell 并审计不兼容与高风险写法 | 13 |
 | `$progress-pulse` | [ProgressPulse](https://github.com/liujunnbb-star/ProgressPulse) | 本地 JSON 跟踪任务进度、耗时、停滞告警与额度消耗，输出 Markdown/JSON 报告 | 16 |
 | `$skill-lint` | [SkillLint](https://github.com/liujunnbb-star/SkillLint) | 自建 Agent Skill 仓库发布前静态质检（frontmatter、标准库、单测、demo、CI、密钥与私有标记） | 14 |
+| `$release-check` | [ReleaseCheck](https://github.com/liujunnbb-star/ReleaseCheck) | 开源发版前体检：多处版本号与 CHANGELOG 一致性、LICENSE/CI/忽略清单、误留 `.env` 与超大二进制 | 12 |
+| `$doc-sync` | [DocSync](https://github.com/liujunnbb-star/DocSync) | 中英文双语文档一致性审计：本地死链、语义版本号漂移、互跳语言链接、标题与代码块对齐 | 12 |
+| `$config-diff` | [ConfigDiff](https://github.com/liujunnbb-star/ConfigDiff) | 实验与部署配置严格对比（JSON/YAML/`.env`/`.ini`）：类型漂移、锁定键保护与敏感值自动脱敏 | 12 |
 
 ---
 
@@ -131,7 +139,7 @@ cd AgentSkills
 2. **统一退出码约定**：`0` 通过（允许 INFO）、`1` 存在告警或回归、`2` 存在 ERROR 或输入无效。
 3. **绝不编造与静默改动**：脚本只基于确定性证据输出文件与行号，任何原文/数据改动均需用户确认。
 4. **隐私安全优先**：所有公开示例均采用合成虚构数据，不含真实论文、实验数据或密钥；私有报告默认留本地。
-5. **自动化验证**：全部 29 个独立 Skill 仓库均通过 `SkillLint` **100/100** 体检，所有带 CI 仓库在 GitHub Actions 均全绿。
+5. **自动化验证**：全部 32 个独立 Skill 仓库均通过 `SkillLint` **100/100** 体检，所有带 CI 仓库在 GitHub Actions 均全绿。
 
 ## 许可证
 

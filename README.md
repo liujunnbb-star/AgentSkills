@@ -5,11 +5,13 @@
 
 English · [中文](README.zh-CN.md)
 
-**30 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 616 automated tests across 30 public repositories.**
+**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 679 automated tests across 34 public repositories.**
 
-Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, prompt regressions, traces, and token spend instead of guessing.
+Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, releases, and token spend instead of guessing.
 
-> Flagship standalone open-source project (also installable as `$consent-diff`): **[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)** ([interactive offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval, with PEP 621 CLI packaging, LangGraph integration, and a bilingual 120-item synthetic benchmark.
+> Flagship standalone open-source projects (both also installable as skills):
+> - **[ConsentDiff v0.4.0](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`).
+> - **[PatchFence v0.1.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`).
 
 ---
 
@@ -50,8 +52,10 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 ## Recommended Workflows
 
-- **AI Agent Release & Eval Gate (5-skill chain)**:
-  `MCPAudit` → `ConsentDiff` → `PromptDiff` → `CostGuard` → `TraceSlice`
+- **AI Agent Release & Eval Gate (6-skill chain)**:
+  `MCPAudit` → `PatchFence` → `ConsentDiff` → `PromptDiff` → `CostGuard` → `TraceSlice`
+- **Open-Source Release Hygiene (4-skill chain)**:
+  `ConfigDiff` → `DocSync` → `ReleaseCheck` → `ReproCheck`
 - **Pre-Submission Double-Blind Check (5-skill chain)**:
   `PaperMetric` → `TableForge` → `CiteGuard` → `FigureLedger` → `BlindCheck`
 - **Before Open-Sourcing Experiment Code**:
@@ -61,13 +65,14 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 ---
 
-## Full Portfolio (30 Skills · 616 Tests)
+## Full Portfolio (34 Skills · 679 Tests)
 
 ### 1. AI Agent Safety & Evaluation (`--category agent-engineering`)
 
 | Skill | Repo | What it audits / builds | Tests |
 |---|---|---|---:|
 | `$consent-diff` | [ConsentDiff](https://github.com/liujunnbb-star/ConsentDiff) | Offline trace diff CLI, LangGraph integration & bilingual benchmark catching tool calls drifting from user approvals | 227 |
+| `$patch-fence` | [PatchFence](https://github.com/liujunnbb-star/PatchFence) | Offline unified-diff scope & guardrail CLI catching out-of-scope edits, CI tampering, test weakening, secrets, and budget overruns | 27 |
 | `$prompt-diff` | [PromptDiff](https://github.com/liujunnbb-star/PromptDiff) | Compare baseline vs candidate LLM eval runs by ID: case regressions, format breakage, latency/cost spikes | 12 |
 | `$mcp-audit` | [MCPAudit](https://github.com/liujunnbb-star/MCPAudit) | Static audit of MCP `mcpServers` & tool JSON schemas: high-risk boundaries, duplicates, open props, secrets | 12 |
 | `$trace-slice` | [TraceSlice](https://github.com/liujunnbb-star/TraceSlice) | Trim agent traces around the first failing step, truncate huge payloads, redact emails/IPs/tokens/paths | 12 |
@@ -122,6 +127,9 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 | `$win-adapt` | [WinAdapt](https://github.com/liujunnbb-star/WinAdapt) | Translate Unix shell commands to Windows PowerShell and audit scripts for non-Windows/risky patterns | 13 |
 | `$progress-pulse` | [ProgressPulse](https://github.com/liujunnbb-star/ProgressPulse) | Local task progress, elapsed time, stalled alerts, and quota ledger with Markdown/JSON reports | 16 |
 | `$skill-lint` | [SkillLint](https://github.com/liujunnbb-star/SkillLint) | Static release-readiness linter for agent skill repos (frontmatter, stdlib, tests, demo, CI, secrets) | 14 |
+| `$release-check` | [ReleaseCheck](https://github.com/liujunnbb-star/ReleaseCheck) | Pre-release repo audit: version sync across metadata & CHANGELOG, LICENSE/CI/.gitignore, stray `.env`, large binaries | 12 |
+| `$doc-sync` | [DocSync](https://github.com/liujunnbb-star/DocSync) | Bilingual Markdown audit: broken local links, version string drift, mutual language links, headings & code blocks | 12 |
+| `$config-diff` | [ConfigDiff](https://github.com/liujunnbb-star/ConfigDiff) | Strict JSON/YAML/`.env`/`.ini` diff: `int`-vs-`str` / `bool`-vs-`int` type drift, locked keys, auto-redacted secrets | 12 |
 
 ---
 
@@ -131,7 +139,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 2. **Consistent exit codes**: `0` clean (INFO allowed), `1` warnings/regressions, `2` errors or invalid inputs.
 3. **Never fabricate or silently mutate**: checkers report evidence and line numbers; agents ask before modifying manuscripts, datasets, or repos.
 4. **Privacy first**: every demo is 100% synthetic; no private papers, experiment logs, or credentials are published; reports stay local.
-5. **Verified quality**: all 29 dedicated skill repos pass `SkillLint` **100/100**; all CI-enabled repos run automated tests on Ubuntu via GitHub Actions.
+5. **Verified quality**: all 32 dedicated skill repos pass `SkillLint` **100/100**; all CI-enabled repos run automated tests on Ubuntu via GitHub Actions.
 
 ## License
 
