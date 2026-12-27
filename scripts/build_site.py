@@ -185,11 +185,11 @@ def build_html(catalog):
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>AgentSkills · 34 Offline Deterministic Skills for Coding Agents</title>"
+        "<title>AgentSkills · 38 Offline Deterministic Skills for Coding Agents</title>"
         '<link rel="stylesheet" href="assets/site.css"></head><body>'
         "<header>"
         '<div><div class="eyebrow">◩ AGENTSKILLS HUB · LIUJUNNBB-STAR</div>'
-        '<h1 id="page-title">34 Offline Deterministic Research &amp; AI Agent Skills</h1>'
+        '<h1 id="page-title">38 Offline Deterministic Research &amp; AI Agent Skills</h1>'
         '<p id="page-lead" class="lead"></p></div>'
         '<div class="btn-row">'
         '<button id="btn-en" type="button">EN</button>'
@@ -204,6 +204,10 @@ def build_html(catalog):
         "<p>Catch AI coding-agent diffs that cross file scopes, tamper with CI, delete test assertions or inject skip markers. Includes SARIF 2.1.0, pre-commit hook, presets, GitHub Action &amp; $patch-fence.</p>"
         '<a href="https://github.com/liujunnbb-star/PatchFence">GitHub Repo</a>'
         '<a href="https://liujunnbb-star.github.io/PatchFence/">Live Workbench</a></div>'
+        '<div class="flagship"><h2>PaperGate v0.1.0</h2>'
+        "<p>All-in-one offline LaTeX pre-submission gate: double-blind anonymity leaks, BibTeX/citations, CSV table drift &amp; bold direction, missing figures, placeholders, SARIF 2.1.0, GitHub Action &amp; $paper-gate.</p>"
+        '<a href="https://github.com/liujunnbb-star/PaperGate">GitHub Repo</a>'
+        '<a href="https://liujunnbb-star.github.io/PaperGate/">Live Workbench</a></div>'
         '<div class="flagship"><h2>SkillLint v0.2.0</h2>'
         "<p>Audit any agent-skill repo or sweep an entire skill portfolio offline for frontmatter, Python 3.9–3.13 stdlib hygiene, tests, demos, CI, and secrets. Includes reusable GitHub Action &amp; CLI.</p>"
         '<a href="https://github.com/liujunnbb-star/SkillLint">GitHub Repo</a>'

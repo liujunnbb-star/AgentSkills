@@ -5,20 +5,21 @@
 
 English · [中文](README.zh-CN.md) · [Interactive Catalog](https://liujunnbb-star.github.io/AgentSkills/)
 
-**34 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 699 automated tests across 34 public repositories.**
+**38 open-source agent skills backed by offline, zero-dependency Python checkers, synthetic demos, and 753 automated tests across 38 public repositories.**
 
-Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown/SARIF reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, releases, and token spend instead of guessing.
+Rather than shipping vague prompt templates, every skill in this portfolio pairs a disciplined `SKILL.md` workflow with a deterministic Python standard-library kernel (`0/1/2` exit codes, JSON + offline HTML/CSV/Markdown/SARIF reports) so coding agents (Codex, Claude Code, and compatible agents) verify numbers, citations, tables, double-blind anonymity, grant budgets, MCP schemas, consent drift, patch boundaries, prompt regressions, traces, Dockerfiles, SQL migrations, dataset drift, releases, and token spend instead of guessing.
 
 > Flagship standalone open-source projects & reusable GitHub Actions:
 > - **[ConsentDiff v0.5.1](https://github.com/liujunnbb-star/ConsentDiff)** ([offline workbench](https://liujunnbb-star.github.io/ConsentDiff/)) — catch agent tool calls that drift from the latest user approval (`$consent-diff`, OpenAI/Anthropic/MCP adapters, `--markdown` & GitHub Action).
 > - **[PatchFence v0.3.0](https://github.com/liujunnbb-star/PatchFence)** ([offline workbench](https://liujunnbb-star.github.io/PatchFence/)) — catch coding-agent diffs that cross approved file scopes, tamper with CI, delete test assertions, or leak secrets (`$patch-fence`, SARIF 2.1.0, `pre-commit` hook & GitHub Action).
+> - **[PaperGate v0.1.0](https://github.com/liujunnbb-star/PaperGate)** ([offline workbench](https://liujunnbb-star.github.io/PaperGate/)) — all-in-one offline LaTeX pre-submission gate: double-blind anonymity, BibTeX, CSV table drift, figures, placeholders, SARIF 2.1.0, GitHub Action & `$paper-gate`.
 > - **[SkillLint v0.2.0](https://github.com/liujunnbb-star/SkillLint)** — single-repo & multi-repo (`sweep`) release-readiness auditor and reusable GitHub Action for agent skill repositories.
 
 ---
 
 ## Quick Install
 
-Install individual skills, an entire category, or all 34 skills into Codex (`~/.codex/skills` / `$CODEX_HOME/skills`) or Claude Code (`~/.claude/skills` / `.claude/skills`):
+Install individual skills, an entire category, or all 38 skills into Codex (`~/.codex/skills` / `$CODEX_HOME/skills`) or Claude Code (`~/.claude/skills` / `.claude/skills`):
 
 **Linux / macOS:**
 
@@ -26,7 +27,7 @@ Install individual skills, an entire category, or all 34 skills into Codex (`~/.
 git clone https://github.com/liujunnbb-star/AgentSkills.git
 cd AgentSkills
 
-# List all 34 skills grouped by category
+# List all 38 skills grouped by category
 bash scripts/install.sh --list
 
 # Install the AI Agent Safety & Evaluation pack (6 skills) into Codex
@@ -66,7 +67,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 ---
 
-## Full Portfolio (34 Skills · 699 Tests)
+## Full Portfolio (38 Skills · 753 Tests)
 
 ### 1. AI Agent Safety & Evaluation (`--category agent-engineering`)
 
@@ -83,6 +84,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 
 | Skill | Repo | What it audits / builds | Tests |
 |---|---|---|---:|
+| `$paper-gate` | [PaperGate](https://github.com/liujunnbb-star/PaperGate) | All-in-one offline LaTeX pre-submission gate (anonymity, BibTeX, CSV table drift, figures, SARIF 2.1.0, Action) | 18 |
 | `$paper-metric-audit` | [PaperMetric](https://github.com/liujunnbb-star/PaperMetric) | Recompute reported paper numbers against CSV/JSON logs across tables, prose, abstracts, and translations | 12 |
 | `$cite-guard` | [CiteGuard](https://github.com/liujunnbb-star/CiteGuard) | LaTeX vs BibTeX: undefined citations, duplicates, unused entries, missing fields, bad years/pages/DOI | 17 |
 | `$table-forge` | [TableForge](https://github.com/liujunnbb-star/TableForge) | Build booktabs LaTeX/Markdown tables from CSV and audit wrong `↑`/`↓` bold/underline highlights & CSV drift | 12 |
@@ -98,6 +100,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 | `$run-lens` | [RunLens](https://github.com/liujunnbb-star/RunLens) | Multi-seed aggregation, mean/SD/95% CI, paired comparisons, outlier seeds, claimed-gain checks, tables | 16 |
 | `$ablation-plan` | [AblationPlan](https://github.com/liujunnbb-star/AblationPlan) | Expand factors, seeds, claims, and compute budget into a full ablation run matrix with coverage checks | 12 |
 | `$data-card` | [DataCard](https://github.com/liujunnbb-star/DataCard) | Profile CSV/JSON datasets, audit schema/missingness/imbalance/PII gaps, generate a Data Card | 13 |
+| `$dataset-diff` | [DatasetDiff](https://github.com/liujunnbb-star/DatasetDiff) | Compare CSV/JSONL dataset versions: schema/type drift, duplicate IDs, missing spikes, label & mean shifts | 12 |
 | `$leak-guard` | [LeakGuard](https://github.com/liujunnbb-star/LeakGuard) | Train/test leakage detection: exact rows, shared IDs, normalized text overlaps, shared groups | 11 |
 | `$run-ledger` | [RunLedger](https://github.com/liujunnbb-star/RunLedger) | Audit experiment run provenance (commit, seed, dataset, config, metrics, dates) and export a ledger | 11 |
 | `$log-triage` | [LogTriage](https://github.com/liujunnbb-star/LogTriage) | Extract and cluster stack-trace failures from long training logs with root-cause categorization | 11 |
@@ -131,6 +134,8 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 | `$release-check` | [ReleaseCheck](https://github.com/liujunnbb-star/ReleaseCheck) | Pre-release repo audit: version sync across metadata & CHANGELOG, LICENSE/CI/.gitignore, stray `.env`, large binaries | 12 |
 | `$doc-sync` | [DocSync](https://github.com/liujunnbb-star/DocSync) | Bilingual Markdown audit: broken local links, version string drift, mutual language links, headings & code blocks | 12 |
 | `$config-diff` | [ConfigDiff](https://github.com/liujunnbb-star/ConfigDiff) | Strict JSON/YAML/`.env`/`.ini` diff: `int`-vs-`str` / `bool`-vs-`int` type drift, locked keys, auto-redacted secrets | 12 |
+| `$docker-audit` | [DockerAudit](https://github.com/liujunnbb-star/DockerAudit) | Static Dockerfile & Compose security audit: unpinned tags, root user, `curl\|sh`, privileged, `docker.sock`, secrets | 12 |
+| `$sql-guard` | [SQLGuard](https://github.com/liujunnbb-star/SQLGuard) | Static SQL migration guard: `DROP`/`TRUNCATE`, unbounded `DELETE`/`UPDATE`, `NOT NULL`, non-concurrent indexes | 12 |
 
 ---
 
@@ -140,7 +145,7 @@ Add `--dry-run` (`-DryRun`) to preview without writing files, `--force` (`-Force
 2. **Consistent exit codes**: `0` clean (INFO allowed), `1` warnings/regressions, `2` errors or invalid inputs.
 3. **Never fabricate or silently mutate**: checkers report evidence and line numbers; agents ask before modifying manuscripts, datasets, or repos.
 4. **Privacy first**: every demo is 100% synthetic; no private papers, experiment logs, or credentials are published; reports stay local.
-5. **Verified quality**: all 32 dedicated skill repos pass `SkillLint` **100/100**; all CI-enabled repos run automated tests on Ubuntu via GitHub Actions.
+5. **Verified quality**: all 35 dedicated skill repos pass `SkillLint v0.2.0` **100/100**; all CI-enabled repos run automated tests on Ubuntu via GitHub Actions.
 
 ## License
 

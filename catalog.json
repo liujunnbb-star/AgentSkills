@@ -449,6 +449,54 @@
       "prompt_zh": "用 $config-diff 严格对比基线与候选配置的类型漂移和锁定键变化。",
       "url": "https://github.com/liujunnbb-star/ConfigDiff",
       "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "configuration", "reproducibility", "devops"]
+    },
+    {
+      "repo": "PaperGate",
+      "skill_name": "paper-gate",
+      "category": "manuscript",
+      "tests": 18,
+      "summary_en": "All-in-one offline LaTeX pre-submission gate (CLI, GitHub Action, SARIF 2.1.0, Pages workbench): double-blind leaks, BibTeX, CSV table drift, missing figures, placeholders, and secrets.",
+      "summary_zh": "学术论文 LaTeX 投稿前离线总检门禁（CLI、GitHub Action、SARIF 2.1.0 与在线工作台）：双盲匿名泄漏、引用、CSV 表格对账、图片、占位符与密钥六合一。",
+      "prompt_en": "Use $paper-gate to run a full offline double-blind, citation, table-metric, figure, and hygiene gate on this LaTeX manuscript before submission.",
+      "prompt_zh": "用 $paper-gate 对这份 LaTeX 论文目录执行投稿前双盲匿名、引用、CSV 表格对账与图片总检。",
+      "url": "https://github.com/liujunnbb-star/PaperGate",
+      "topics": ["academic-writing", "latex", "double-blind-review", "reproducibility", "research-tools", "github-actions", "sarif", "agent-skills", "python"]
+    },
+    {
+      "repo": "DockerAudit",
+      "skill_name": "docker-audit",
+      "category": "workflow-ops",
+      "tests": 12,
+      "summary_en": "Static offline security & reproducibility auditor for Dockerfile and docker-compose YAML: unpinned tags, root execution, curl-pipe-sh, privileged mode, docker.sock, secrets, and DB ports.",
+      "summary_zh": "Dockerfile 与 docker-compose 离线静态安全体检：未锁版本镜像、root 运行、curl|sh、特权容器、docker.sock 挂载、硬编码密钥与暴露数据库端口。",
+      "prompt_en": "Use $docker-audit to statically audit Dockerfile and docker-compose files for security and reproducibility risks.",
+      "prompt_zh": "用 $docker-audit 在部署前静态审计 Dockerfile 和 docker-compose 配置的安全与复现风险。",
+      "url": "https://github.com/liujunnbb-star/DockerAudit",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "docker", "dockerfile", "container-security", "static-analysis"]
+    },
+    {
+      "repo": "SQLGuard",
+      "skill_name": "sql-guard",
+      "category": "workflow-ops",
+      "tests": 12,
+      "summary_en": "Static offline safety and lock-risk auditor for SQL migrations: DROP/TRUNCATE, unbounded DELETE/UPDATE without WHERE, hardcoded SQL passwords, NOT NULL without DEFAULT, and non-concurrent indexes.",
+      "summary_zh": "SQL 数据库迁移离线护栏：拦截删库删表、无 WHERE 的全表更新/删除、硬编码密码、缺 DEFAULT 的 NOT NULL 列、非并发建索引与锁表改类型。",
+      "prompt_en": "Use $sql-guard to audit these SQL migrations for destructive changes and table-locking risks before deploying.",
+      "prompt_zh": "用 $sql-guard 在上线前静态体检这些 SQL 迁移脚本的破坏性变更与锁表风险。",
+      "url": "https://github.com/liujunnbb-star/SQLGuard",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "sql", "database-migrations", "postgresql", "static-analysis"]
+    },
+    {
+      "repo": "DatasetDiff",
+      "skill_name": "dataset-diff",
+      "category": "experiments",
+      "tests": 12,
+      "summary_en": "Offline CSV/JSONL dataset version comparator for ML pipelines: removed columns, numeric-to-string type drift, duplicate IDs, missing-rate spikes, label TV drift, numeric mean shift, and row deltas.",
+      "summary_zh": "离线 CSV/JSONL 数据集版本对比与漂移审计：删列、类型漂移、新增重复 ID、缺失率飙升、类别消失与分布偏移、数值均值偏移及行级增删改统计。",
+      "prompt_en": "Use $dataset-diff to compare dataset_v1.csv and dataset_v2.csv for schema drift, duplicate IDs, and label shift before retraining.",
+      "prompt_zh": "用 $dataset-diff 在重新训练前对比新版数据集的列结构、重复 ID 和标签分布漂移。",
+      "url": "https://github.com/liujunnbb-star/DatasetDiff",
+      "topics": ["agent-skills", "claude-code", "codex", "ai-agents", "python", "machine-learning", "data-drift", "dataset-validation", "mlops"]
     }
   ]
 }

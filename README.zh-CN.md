@@ -5,20 +5,21 @@
 
 [English](README.md) · 中文 · [在线交互目录站](https://liujunnbb-star.github.io/AgentSkills/)
 
-**34 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 699 项自动化测试。**
+**38 个开源智能体 Skill：全部内置离线、零第三方运行时依赖的 Python 确定性检查器、合成演示数据，累计 753 项自动化测试。**
 
-这组项目不是空泛的提示词模板，而是把高频、易出错的科研与 Agent 工程检查做成确定性脚本内核（统一退出码 + JSON / 离线 HTML / CSV / Markdown / SARIF 报告），再通过规范化的 `SKILL.md` 工作流交给 Codex、Claude Code 等智能体调用——让工具负责严谨计算与扫描，让模型负责解读与协助修改。
+这组项目不是空泛的提示词模板，而是把高频、易出错的科研与工程检查做成确定性脚本内核（统一退出码 + JSON / 离线 HTML / CSV / Markdown / SARIF 报告），再通过规范化的 `SKILL.md` 工作流交给 Codex、Claude Code 等智能体调用——让工具负责严谨计算与扫描，让模型负责解读与协助修改。
 
 > 同作者旗舰独立开源项目与可复用 GitHub Actions：
 > - **[ConsentDiff v0.5.1](https://github.com/liujunnbb-star/ConsentDiff)**（[在线离线工作台](https://liujunnbb-star.github.io/ConsentDiff/)）—— 审计 Agent 工具调用是否偏离用户最新确认（含 OpenAI/Anthropic/MCP 适配器、`--markdown`、GitHub Action 与 `$consent-diff`）。
 > - **[PatchFence v0.3.0](https://github.com/liujunnbb-star/PatchFence)**（[在线离线工作台](https://liujunnbb-star.github.io/PatchFence/)）—— 审计 AI 编程 Agent 代码补丁是否越界改文件、篡改 CI、删测试断言/加 skip 或混入密钥（含 SARIF 2.1.0、`pre-commit` 钩子、GitHub Action 与 `$patch-fence`）。
+> - **[PaperGate v0.1.0](https://github.com/liujunnbb-star/PaperGate)**（[在线离线工作台](https://liujunnbb-star.github.io/PaperGate/)）—— 学术论文 LaTeX 投稿前离线总检门禁（双盲匿名、引用、CSV 表格对账、图片、占位符、SARIF 2.1.0、GitHub Action 与 `$paper-gate`）。
 > - **[SkillLint v0.2.0](https://github.com/liujunnbb-star/SkillLint)** —— Agent Skill 单仓体检、`sweep` 整目录批量巡检与可复用 GitHub Action。
 
 ---
 
 ## 一键安装
 
-支持按单个名称、按场景分类或全套 34 个一键安装到 Codex（`~/.codex/skills` / `$CODEX_HOME/skills`）或 Claude Code（`~/.claude/skills` / `.claude/skills`）：
+支持按单个名称、按场景分类或全套 38 个一键安装到 Codex（`~/.codex/skills` / `$CODEX_HOME/skills`）或 Claude Code（`~/.claude/skills` / `.claude/skills`）：
 
 **Linux / macOS：**
 
@@ -26,7 +27,7 @@
 git clone https://github.com/liujunnbb-star/AgentSkills.git
 cd AgentSkills
 
-# 查看全部 34 个 Skill 分类清单
+# 查看全部 38 个 Skill 分类清单
 bash scripts/install.sh --list
 
 # 安装「AI Agent 安全、评测与运维」整套 6 个 Skill 到 Codex
@@ -66,7 +67,7 @@ cd AgentSkills
 
 ---
 
-## 全量清单（34 个 Skill · 699 项测试）
+## 全量清单（38 个 Skill · 753 项测试）
 
 ### 1. AI Agent 安全、评测与运维（`--category agent-engineering`）
 
@@ -83,6 +84,7 @@ cd AgentSkills
 
 | Skill | 仓库 | 解决的核心问题 | 测试数 |
 |---|---|---|---:|
+| `$paper-gate` | [PaperGate](https://github.com/liujunnbb-star/PaperGate) | 学术论文 LaTeX 投稿前离线总检门禁（双盲匿名、引用、CSV 表格对账、图片、SARIF 2.1.0 与 GitHub Action） | 18 |
 | `$paper-metric-audit` | [PaperMetric](https://github.com/liujunnbb-star/PaperMetric) | 对照实验 CSV/JSON 复算论文表格、正文、摘要与译稿中的数字和提升率差异 | 12 |
 | `$cite-guard` | [CiteGuard](https://github.com/liujunnbb-star/CiteGuard) | 审计 LaTeX 引用与 BibTeX：未定义键、重复条目、未使用文献、缺失字段与年份/页码问题 | 17 |
 | `$table-forge` | [TableForge](https://github.com/liujunnbb-star/TableForge) | 从 CSV 生成规范 booktabs 三线表，审计已有表的 `↑`/`↓` 加粗与次优下划线错误、小数位和源数据偏差 | 12 |
@@ -98,6 +100,7 @@ cd AgentSkills
 | `$run-lens` | [RunLens](https://github.com/liujunnbb-star/RunLens) | 多随机种子聚合、均值/标准差/95% CI、配对比较、异常种子识别与论文提升声明核对 | 16 |
 | `$ablation-plan` | [AblationPlan](https://github.com/liujunnbb-star/AblationPlan) | 将论文主张、因子、种子与算力预算展开成全因子实验矩阵并检查主张覆盖率 | 12 |
 | `$data-card` | [DataCard](https://github.com/liujunnbb-star/DataCard) | 离线画像 CSV/JSON 数据集，检查模式、缺失、不平衡、PII 与文档缺口并生成数据卡 | 13 |
+| `$dataset-diff` | [DatasetDiff](https://github.com/liujunnbb-star/DatasetDiff) | 离线对比 CSV/JSONL 数据集版本：删列、类型漂移、重复 ID、缺失率飙升、类别消失与分布偏移 | 12 |
 | `$leak-guard` | [LeakGuard](https://github.com/liujunnbb-star/LeakGuard) | 检测训练/测试集重复行、共享 ID、归一化文本重叠与实体分组泄漏 | 11 |
 | `$run-ledger` | [RunLedger](https://github.com/liujunnbb-star/RunLedger) | 审计实验运行记录的 commit、seed、数据集、配置、指标与时间戳完整性 | 11 |
 | `$log-triage` | [LogTriage](https://github.com/liujunnbb-star/LogTriage) | 提取长训练日志中的失败堆栈、归一化聚类并给出原因分类与排障摘要 | 11 |
@@ -131,6 +134,8 @@ cd AgentSkills
 | `$release-check` | [ReleaseCheck](https://github.com/liujunnbb-star/ReleaseCheck) | 开源发版前体检：多处版本号与 CHANGELOG 一致性、LICENSE/CI/忽略清单、误留 `.env` 与超大二进制 | 12 |
 | `$doc-sync` | [DocSync](https://github.com/liujunnbb-star/DocSync) | 中英文双语文档一致性审计：本地死链、语义版本号漂移、互跳语言链接、标题与代码块对齐 | 12 |
 | `$config-diff` | [ConfigDiff](https://github.com/liujunnbb-star/ConfigDiff) | 实验与部署配置严格对比（JSON/YAML/`.env`/`.ini`）：类型漂移、锁定键保护与敏感值自动脱敏 | 12 |
+| `$docker-audit` | [DockerAudit](https://github.com/liujunnbb-star/DockerAudit) | Dockerfile 与 Compose 静态安全体检：未锁镜像、root 运行、`curl\|sh`、特权模式、`docker.sock` 与密钥 | 12 |
+| `$sql-guard` | [SQLGuard](https://github.com/liujunnbb-star/SQLGuard) | SQL 迁移离线护栏：拦截 `DROP`/`TRUNCATE`、无 `WHERE` 删改、`NOT NULL` 缺默认值与非并发建索引 | 12 |
 
 ---
 
@@ -140,7 +145,7 @@ cd AgentSkills
 2. **统一退出码约定**：`0` 通过（允许 INFO）、`1` 存在告警或回归、`2` 存在 ERROR 或输入无效。
 3. **绝不编造与静默改动**：脚本只基于确定性证据输出文件与行号，任何原文/数据改动均需用户确认。
 4. **隐私安全优先**：所有公开示例均采用合成虚构数据，不含真实论文、实验数据或密钥；私有报告默认留本地。
-5. **自动化验证**：全部 32 个独立 Skill 仓库均通过 `SkillLint` **100/100** 体检，所有带 CI 仓库在 GitHub Actions 均全绿。
+5. **自动化验证**：全部 35 个独立 Skill 仓库均通过 `SkillLint v0.2.0` **100/100** 体检，所有带 CI 仓库在 GitHub Actions 均全绿。
 
 ## 许可证
 

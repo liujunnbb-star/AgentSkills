@@ -32,7 +32,7 @@ class AgentSkillsHubTests(unittest.TestCase):
     def test_catalog_integrity_and_counts(self):
         cat = inst.load_catalog(ROOT / "catalog.json")
         skills = cat["skills"]
-        self.assertEqual(len(skills), 34)
+        self.assertEqual(len(skills), 38)
         cat_ids = {c["id"] for c in cat["categories"]}
         self.assertEqual(len(cat_ids), 6)
         repos = set()
@@ -48,14 +48,15 @@ class AgentSkillsHubTests(unittest.TestCase):
             self.assertGreaterEqual(item["tests"], 10)
             self.assertGreaterEqual(len(item["topics"]), 5)
             total_tests += item["tests"]
-        self.assertEqual(total_tests, 699)
+        self.assertEqual(total_tests, 753)
 
     def test_list_and_dry_run(self):
         code, out, err = run(["--list"])
         self.assertEqual(code, 0, err)
         for expected in ("blind-check", "table-forge", "grant-check", "env-audit",
-                         "consent-diff", "patch-fence", "prompt-diff", "mcp-audit",
-                         "trace-slice", "cost-guard", "release-check", "doc-sync", "config-diff"):
+                         "consent-diff", "patch-fence", "paper-gate", "prompt-diff", "mcp-audit",
+                         "trace-slice", "cost-guard", "release-check", "doc-sync", "config-diff",
+                         "docker-audit", "sql-guard", "dataset-diff"):
             self.assertIn(expected, out)
 
         code, out, err = run(["--category", "agent-engineering", "--dry-run", "--target", "/tmp/demo-target"])
@@ -126,6 +127,7 @@ class AgentSkillsHubTests(unittest.TestCase):
         self.assertNotIn("http://", html)
         self.assertIn("ConsentDiff v0.5.1", html)
         self.assertIn("PatchFence v0.3.0", html)
+        self.assertIn("PaperGate v0.1.0", html)
         self.assertIn("SkillLint v0.2.0", html)
         self.assertNotIn("innerHTML", js)
         self.assertNotIn("eval(", js)
